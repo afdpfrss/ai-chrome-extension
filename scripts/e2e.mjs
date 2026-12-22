@@ -11,7 +11,7 @@ import { serve } from './serve-sample.mjs';
 
 const root = resolve(fileURLToPath(import.meta.url), '../..');
 const PW = process.env.PLAYWRIGHT_MODULE ?? 'playwright';
-const { chromium } = await import(pathToFileURL(PW).href);
+const { chromium } = await import(PW.startsWith('/') ? pathToFileURL(PW).href : PW);
 const imgs = resolve(root, 'docs/images');
 mkdirSync(imgs, { recursive: true });
 
